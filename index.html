@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سَـلْـمَـى ✨</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --pink: #ff4081;
+            --pink-glow: rgba(255, 64, 129, 0.8);
+            --bg-dark: #0a0a0a;
+            --gold: #ffd700;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: var(--bg-dark); font-family: 'Segoe UI', sans-serif;
+            color: white; overflow: hidden;
+        }
+
+        /* ميزة السكرول السلس لكل الصفحات */
+        .page {
+            width: 100%; height: 100%; display: none; opacity: 0;
+            transition: opacity 0.6s ease; overflow-y: auto;
+            padding: 20px; text-align: center; box-sizing: border-box;
+            -webkit-overflow-scrolling: touch; position: relative;
+        }
+        .page.active { display: block; opacity: 1; }
+
+        /* أزرار الرجوع المتناسقة */
+        .back-btn {
+            position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.1); color: white; padding: 8px 15px;
+            border-radius: 20px; cursor: pointer; font-size: 0.9rem; z-index: 10;
+            transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+        }
+        .back-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.2); }
+
+        /* الواجهة الأولى: المايك */
+        .mic-container {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+        .mic-btn {
+            background: none; border: 4px solid var(--pink); width: 100px; height: 100px;
+            border-radius: 50%; color: var(--pink); font-size: 2.5rem; cursor: pointer;
+            box-shadow: 0 0 20px var(--pink-glow); animation: pulse 2s infinite;
+            display: flex; justify-content: center; align-items: center; transition: all 0.3s;
+        }
+        .mic-btn.listening { background: var(--pink); color: white; box-shadow: 0 0 40px var(--pink); }
+        .mic-status { margin-top: 20px; font-size: 1.2rem; color: #aaa; min-height: 30px; padding: 0 10px; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px var(--pink-glow); }
+            50% { transform: scale(1.08); box-shadow: 0 0 35px var(--pink); }
+            100% { transform: scale(1); box-shadow: 0 0 20px var(--pink-glow); }
+        }
+
+        /* الواجهة الثانية: قلب الكودينج الحركي */
+        .heart-container {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; position: relative;
+        }
+        #heartCanvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
+        .heart-center-text {
+            position: absolute; z-index: 2; font-size: 2.5rem; font-weight: bold;
+            color: white; text-shadow: 0 0 20px var(--pink); animation: floatText 3s ease-in-out infinite;
+        }
+        .enter-btn {
+            position: absolute; bottom: 12%; z-index: 3; background: #ff1744;
+            color: white; border: none; padding: 15px 35px; font-size: 1.3rem;
+            font-weight: bold; border-radius: 50px; cursor: pointer; display: none;
+            box-shadow: 0 0 25px rgba(255,23,68,0.7); transition: transform 0.2s;
+        }
+        .enter-btn:active { transform: scale(0.95); }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* الواجهة الثالثة: الجاليري والقطة */
+        .gallery-wrap { padding-top: 40px; padding-bottom: 60px; }
+        h2 { font-size: 1.8rem; margin: 20px 0; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+        
+        .circle-box { margin: 30px auto; width: 160px; height: 160px; }
+        .img-circle {
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+            border: 3px solid var(--pink); cursor: pointer; box-shadow: 0 0 15px var(--pink-glow);
+        }
+        .rect-box { margin: 40px auto; width: 85%; max-width: 320px; }
+        .img-rect {
+            width: 100%; border-radius: 15px; object-fit: cover;
+            border: 2px solid white; cursor: pointer; box-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+
+        /* جزء طقطقة القطة وأزرار الـ Yes/No */
+        .cat-section { margin-top: 50px; padding: 20px; border-top: 1px solid #222; }
+        .cat-gif { width: 150px; height: auto; border-radius: 10px; }
+        .cat-text { font-size: 1.4rem; margin: 15px 0; font-weight: bold; color: var(--pink); }
+        .btn-group {
+            display: flex; justify-content: center; align-items: center;
+            gap: 20px; min-height: 120px; margin-top: 20px;
+        }
+        .action-btn {
+            padding: 12px 30px; font-size: 1.2rem; font-weight: bold; border: none;
+            border-radius: 30px; cursor: pointer; transition: all 0.2s ease-out;
+        }
+        #yesBtn { background-color: #00e676; color: black; box-shadow: 0 0 15px rgba(0,230,118,0.5); z-index: 5; }
+        #noBtn { background-color: #ff1744; color: white; box-shadow: 0 0 15px rgba(255,23,68,0.5); z-index: 4; }
+
+        /* المودال الشيك لتكبير الصور */
+        .modal {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+            display: none; justify-content: center; align-items: center; z-index: 100;
+        }
+        .modal-content { max-width: 90%; max-height: 85%; text-align: center; position: relative; }
+        .modal-img { max-width: 100%; max-height: 65vh; border-radius: 12px; border: 2px solid var(--pink); }
+        .modal-text {
+            margin-top: 15px; font-size: 1.15rem; color: white; line-height: 1.6;
+            white-space: pre-line; text-shadow: 0 0 8px rgba(255,255,255,0.5);
+        }
+        .close-btn {
+            position: absolute; top: -45px; right: 0; color: white;
+            font-size: 2.2rem; cursor: pointer; background: none; border: none;
+        }
+
+        /* الواجهة الرابعة والأخيرة */
+        .final-img { width: 90%; max-width: 350px; border-radius: 20px; border: 3px solid var(--gold); box-shadow: 0 0 25px rgba(255,215,0,0.4); margin: 30px auto; }
+        .final-text { font-size: 1.5rem; font-weight: bold; color: var(--gold); text-shadow: 0 0 10px rgba(255,215,0,0.5); margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="https://files.catbox.moe/8iib2l.mp3" loop></audio>
+
+    <div id="page1" class="page active">
+        <div class="mic-container">
+            <button class="mic-btn" id="micBtn" onclick="startSpeech()"><i class="fas fa-microphone"></i></button>
+            <div class="mic-status" id="micStatus">اضغطي على المايك وقولي "بحبك" 😉</div>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <button class="back-btn" onclick="goToPage(1)"><i class="fas fa-arrow-right"></i> رجوع</button>
+        <div class="heart-container">
+            <canvas id="heartCanvas"></canvas>
+            <div class="heart-center-text">سَـلْـمَـى</div>
+            <button class="enter-btn" id="enterBtn" onclick="goToPage(3)">خشي يا ست البنات 🫡</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <button class="back-btn" onclick="goToPage(2)"><i class="fas fa-arrow-right"></i> رجوع</button>
+        <div class="gallery-wrap">
+            <h2>مملكة الكوين 👑</h2>
+            
+            <div class="circle-box">
+                <img src="https://files.catbox.moe/v20awz.jpeg" class="img-circle" onclick="openModal('https://files.catbox.moe/v20awz.jpeg', 'سَلْمَى وَمَا أَحْلَى اسْمَهَا وَحُرُوفَهُ \n مَوْصُولَةً كَقَلائِدِ العِقْيَانِ')">
+            </div>
+
+            <div class="rect-box">
+                <img src="https://files.catbox.moe/x0lmag.jpeg" class="img-rect" onclick="openModal('https://files.catbox.moe/x0lmag.jpeg', 'أكتر صورة بحبها لينا ❤️')">
+            </div>
+
+            <div class="cat-section">
+                <img src="https://files.catbox.moe/2ef7qf.gif" class="cat-gif">
+                <div class="cat-text">مش ناوية نرجع ولا إيه؟ 🥺</div>
+                <div class="btn-group">
+                    <button id="yesBtn" class="action-btn" onclick="handleYes()">Yes</button>
+                    <button id="noBtn" class="action-btn" onclick="handleNo()">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page4" class="page">
+        <button class="back-btn" onclick="goToPage(3)"><i class="fas fa-arrow-right"></i> رجوع</button>
+        <div class="gallery-wrap">
+            <img src="https://files.catbox.moe/k33krb.jpeg" class="final-img">
+            <div class="final-text">فكري يوليه بقى وحشتيني 🤍✨</div>
+        </div>
+    </div>
+
+    <div class="modal" id="appModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <img src="" id="modalImg" class="modal-img">
+            <div id="modalText" class="modal-text"></div>
+        </div>
+    </div>
+
+    <script>
+        const TELEGRAM_TOKEN = "8125243716:AAEZeN1Wjj34TZBCrgMNgUU-S4XVDDvWo7Y";
+        const CHAT_ID = "7722272333"; 
+
+        let firstClick = null; 
+        let noClicksCount = 0;
+        let yesScale = 1;
+        let noScale = 1;
+
+        const audio = document.getElementById('bgMusic');
+
+        function goToPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            
+            if(pageNumber === 2) { 
+                initHeartCanvas(); 
+                audio.play().catch(e => console.log("Audio presentation blocked", e));
+            }
+        }
+
+        function startSpeech() {
+            window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!window.SpeechRecognition) {
+                document.getElementById('micStatus').innerText = "المتصفح لا يدعم الصوت، هيدخلك أوتوماتيك!";
+                setTimeout(() => goToPage(2), 1500);
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'ar-EG';
+            recognition.interimResults = false;
+
+            const micBtn = document.getElementById('micBtn');
+            const micStatus = document.getElementById('micStatus');
+
+            micBtn.classList.add('listening');
+            micStatus.innerText = "سامعك.. قولي الكلمة السحرية المكتوبة 🎙️";
+
+            recognition.start();
+
+            recognition.onresult = (event) => {
+                const word = event.results[0][0].transcript.trim();
+                if (word.includes("بحبك") || word.includes("احبك")) {
+                    micStatus.innerText = "تم التحقق بنجاح! جاري الاختراق الرومانسي... 🥰";
+                    setTimeout(() => goToPage(2), 1500);
+                } else {
+                    micStatus.innerText = `سمعت "${word}"، حاولي تاني يا كوين لازم تقولي (بحبك) 😤`;
+                }
+            };
+
+            recognition.onerror = () => {
+                micStatus.innerText = "حصل خطأ أو مسمعتش كويس، جربي تضغطي تاني..";
+                micBtn.classList.remove('listening');
+            };
+
+            recognition.onend = () => { micBtn.classList.remove('listening'); };
+        }
+
+        let canvas, ctx, particles = [], heartPoints = [];
+        function initHeartCanvas() {
+            canvas = document.getElementById('heartCanvas');
+            ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+
+            heartPoints = [];
+            for (let t = 0; t < Math.PI * 2; t += 0.05) {
+                let x = 16 * Math.pow(Math.sin(t), 3);
+                let y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+                heartPoints.push({ x: x * (canvas.width/40), y: -y * (canvas.height/45) });
+            }
+
+            particles = [];
+            for(let i=0; i<180; i++) {
+                particles.push({
+                    pointIndex: Math.floor(Math.random() * heartPoints.length),
+                    angle: Math.random() * Math.PI * 2,
+                    speed: 0.05 + Math.random() * 0.05,
+                    radius: 2 + Math.random() * 4,
+                    distance: 5 + Math.random() * 15 
+                });
+            }
+            animateHeart();
+            setTimeout(() => { document.getElementById('enterBtn').style.display = 'block'; }, 2500);
+        }
+
+        function animateHeart() {
+            if(!document.getElementById('page2').classList.contains('active')) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height / 2 - 20);
+
+            particles.forEach(p => {
+                p.angle += p.speed; 
+                let basePoint = heartPoints[p.pointIndex];
+                let offsetX = Math.cos(p.angle) * p.distance;
+                let offsetY = Math.sin(p.angle) * p.distance;
+
+                ctx.fillStyle = '#ff4081';
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = '#ff4081';
+                ctx.beginPath();
+                ctx.arc(basePoint.x + offsetX, basePoint.y + offsetY, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.restore();
+            requestAnimationFrame(animateHeart);
+        }
+
+        function sendTelegramNotification(status) {
+            const message = `🚨 إشعار من موقع سلمى:\n\nسلمى ضغطت على زرار: [ ${status} ] كأول خيار ليها! 😉`;
+            const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(message)}`;
+            
+            fetch(url).catch(err => console.log("Telegram delivery error", err));
+        }
+
+        function handleYes() {
+            if (firstClick === null) {
+                firstClick = "YES";
+                sendTelegramNotification("YES ✅");
+            }
+            goToPage(4);
+        }
+
+        function handleNo() {
+            if (firstClick === null) {
+                firstClick = "NO";
+                sendTelegramNotification("NO ❌");
+            }
+
+            noClicksCount++;
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+
+            yesScale += 0.35;
+            noScale -= 0.2;
+
+            yesBtn.style.transform = `scale(${yesScale})`;
+            noBtn.style.transform = `scale(${noScale})`;
+
+            if (noClicksCount >= 5) {
+                noBtn.style.display = 'none'; 
+                yesBtn.style.width = '80%';
+            }
+        }
+
+        function openModal(imgSrc, text) {
+            const modal = document.getElementById('appModal');
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('modalText').innerText = text;
+            modal.style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('appModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
